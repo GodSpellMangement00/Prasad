@@ -1,3 +1,5 @@
+/* ===== GLOBAL RESET ===== */
+
 *{
 margin:0;
 padding:0;
@@ -7,15 +9,20 @@ box-sizing:border-box;
 body{
 
 font-family:"Inter",sans-serif;
-color:#eee;
+color:#eeeeee;
 overflow-x:hidden;
 
-background:linear-gradient(-45deg,#0b0b0b,#200000,#320000,#0b0b0b);
+/* animated demon gradient */
+
+background:linear-gradient(-45deg,#0b0b0b,#1a0000,#320000,#0b0b0b);
 background-size:400% 400%;
 
 animation:bgmove 18s ease infinite;
 
 }
+
+
+/* ===== GRADIENT ANIMATION ===== */
 
 @keyframes bgmove{
 
@@ -26,37 +33,41 @@ animation:bgmove 18s ease infinite;
 }
 
 
-/* hero */
+/* ===== HERO SECTION ===== */
 
 .hero{
 
 text-align:center;
-padding:120px 20px;
+padding:140px 20px;
+
+/* banner gif */
 
 background-image:
 linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.9)),
-url("banner.jpg");
+url("banner.gif");
 
 background-size:cover;
 background-position:center;
 background-attachment:fixed;
 
+border-bottom:1px solid rgba(255,80,80,.2);
+
 }
 
 
-/* container */
+/* ===== MAIN CONTAINER ===== */
 
 .container{
 
 max-width:900px;
 margin:auto;
-padding:100px 20px;
+padding:120px 20px;
 text-align:center;
 
 }
 
 
-/* headings */
+/* ===== HEADINGS ===== */
 
 h1{
 
@@ -65,20 +76,24 @@ font-size:60px;
 color:#ff4b4b;
 margin-top:25px;
 
+letter-spacing:2px;
+
 }
 
 .subtitle{
 
-opacity:.7;
 margin-top:10px;
+opacity:.7;
+font-size:18px;
 
 }
 
 h2{
 
 font-family:"Cinzel",serif;
-font-size:32px;
-margin-bottom:20px;
+font-size:34px;
+margin-bottom:25px;
+
 color:#ff6a6a;
 
 }
@@ -91,39 +106,47 @@ line-height:1.8;
 }
 
 
-/* card */
+/* ===== GLASS CARD ===== */
 
 .card{
 
-background:rgba(20,20,20,.7);
+background:rgba(20,20,20,.65);
 
-padding:35px;
-border-radius:15px;
+padding:40px;
+border-radius:16px;
 
 border:1px solid rgba(255,80,80,.2);
 
-backdrop-filter:blur(10px);
+backdrop-filter:blur(12px);
 
 transition:.4s;
+
+box-shadow:0 10px 40px rgba(0,0,0,.5);
 
 }
 
 .card:hover{
 
-transform:translateY(-6px);
-box-shadow:0 0 30px rgba(255,60,60,.25);
+transform:translateY(-6px) scale(1.02);
+
+box-shadow:0 0 30px rgba(255,60,60,.35);
 
 }
 
 
-/* pfp rings */
+/* ===== PROFILE PICTURE ===== */
 
 .pfp-wrapper{
 
 position:relative;
 width:160px;
 height:160px;
+
 margin:auto;
+
+display:flex;
+align-items:center;
+justify-content:center;
 
 }
 
@@ -137,13 +160,16 @@ border-radius:50%;
 border:3px solid #ff4b4b;
 
 position:absolute;
-top:10px;
-left:10px;
 z-index:5;
+
+box-shadow:
+0 0 20px rgba(255,60,60,.6),
+0 0 50px rgba(255,60,60,.3);
 
 }
 
-/* rings */
+
+/* ===== BREATHING RINGS ===== */
 
 .ring{
 
@@ -166,8 +192,8 @@ animation:spin 8s linear infinite;
 
 width:190px;
 height:190px;
-left:-15px;
-top:-15px;
+
+border-color:rgba(255,100,100,.35);
 
 animation:spinReverse 12s linear infinite;
 
@@ -177,8 +203,8 @@ animation:spinReverse 12s linear infinite;
 
 width:220px;
 height:220px;
-left:-30px;
-top:-30px;
+
+border-color:rgba(255,60,60,.15);
 
 animation:pulse 5s ease infinite;
 
@@ -189,7 +215,7 @@ animation:pulse 5s ease infinite;
 
 @keyframes spin{
 
-from{transform:rotate(0)}
+from{transform:rotate(0deg)}
 to{transform:rotate(360deg)}
 
 }
@@ -197,25 +223,27 @@ to{transform:rotate(360deg)}
 @keyframes spinReverse{
 
 from{transform:rotate(360deg)}
-to{transform:rotate(0)}
+to{transform:rotate(0deg)}
 
 }
 
 @keyframes pulse{
 
-0%{transform:scale(.95)}
-50%{transform:scale(1.05)}
-100%{transform:scale(.95)}
+0%{transform:scale(.95);opacity:.7}
+50%{transform:scale(1.05);opacity:1}
+100%{transform:scale(.95);opacity:.7}
 
 }
 
 
-/* sword divider */
+/* ===== SWORD DIVIDER ===== */
 
 .sword-divider{
 
 font-size:26px;
-margin:80px auto;
+
+margin:90px auto;
+
 color:#ff4b4b;
 
 animation:swordGlow 3s infinite;
@@ -224,20 +252,21 @@ animation:swordGlow 3s infinite;
 
 @keyframes swordGlow{
 
-0%{opacity:.4}
-50%{opacity:1}
-100%{opacity:.4}
+0%{opacity:.4;transform:scale(.9)}
+50%{opacity:1;transform:scale(1.1)}
+100%{opacity:.4;transform:scale(.9)}
 
 }
 
 
-/* scroll animation */
+/* ===== SCROLL REVEAL ===== */
 
 .hidden{
 
 opacity:0;
 transform:translateY(40px);
-transition:all 1s;
+
+transition:all 1s ease;
 
 }
 
@@ -249,24 +278,28 @@ transform:translateY(0);
 }
 
 
-/* footer */
+/* ===== FOOTER ===== */
 
 footer{
 
 text-align:center;
 padding:120px 20px;
+
 opacity:.5;
+font-size:14px;
 
 }
 
 
-/* particles */
+/* ===== FLOATING EMBERS ===== */
 
 .particles span{
 
 position:absolute;
+
 width:3px;
 height:3px;
+
 background:#ff4b4b;
 
 border-radius:50%;
@@ -277,8 +310,64 @@ animation:rise 12s linear infinite;
 
 @keyframes rise{
 
-0%{transform:translateY(100vh);opacity:0}
-50%{opacity:1}
-100%{transform:translateY(-10vh);opacity:0}
+0%{
 
-  }
+transform:translateY(100vh) scale(0);
+opacity:0;
+
+}
+
+50%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-10vh) scale(1);
+opacity:0;
+
+}
+
+}
+
+
+/* ===== FLAME CURSOR PARTICLES ===== */
+
+.flame{
+
+position:absolute;
+
+width:8px;
+height:8px;
+
+background:#ff4b4b;
+
+border-radius:50%;
+
+pointer-events:none;
+
+box-shadow:0 0 12px #ff4b4b;
+
+animation:flameFade .6s linear;
+
+}
+
+@keyframes flameFade{
+
+0%{
+
+opacity:1;
+transform:scale(1);
+
+}
+
+100%{
+
+opacity:0;
+transform:scale(2);
+
+}
+
+}
