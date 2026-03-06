@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Crimson Hashira of Pika</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+/* ---------- GLOBAL ---------- */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:"Inter",sans-serif;
+color:#e8e8e8;
+overflow-x:hidden;
+
+/* animated demon slayer gradient */
+
+background:linear-gradient(
+-45deg,
+#0b0b0b,
+#180000,
+#2a0000,
+#0d0d0d
+);
+
+background-size:400% 400%;
+animation:gradientMove 15s ease infinite;
+
+}
+
+/* background animation */
+
+@keyframes gradientMove{
+
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+
+}
+
+
+/* ---------- EMBERS PARTICLES ---------- */
+
+.particles span{
+
+position:absolute;
+width:3px;
+height:3px;
+background:#ff4b4b;
+border-radius:50%;
+opacity:.7;
+animation:float 12s linear infinite;
+
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(100vh) scale(0);
+opacity:0;
+}
+
+50%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-10vh) scale(1);
+opacity:0;
+}
+
+}
+
+
+/* ---------- LAYOUT ---------- */
+
+.container{
+
+width:65%;
+margin:auto;
+padding-top:120px;
+
+}
+
+section{
+
+margin-bottom:180px;
+
+}
+
+h1{
+
+font-family:"Cinzel",serif;
+font-size:70px;
+letter-spacing:2px;
+color:#ff3b3b;
+margin-bottom:15px;
+
+}
+
+h2{
+
+font-family:"Cinzel",serif;
+font-size:34px;
+color:#ff6a6a;
+margin-bottom:20px;
+
+}
+
+p{
+
+font-size:18px;
+line-height:1.8;
+opacity:.9;
+
+}
+
+/* ---------- HERO ---------- */
+
+.hero{
+
+height:90vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+
+}
+
+.subtitle{
+
+font-size:20px;
+opacity:.7;
+
+}
+
+
+/* ---------- CARDS ---------- */
+
+.card{
+
+background:rgba(20,20,20,.65);
+backdrop-filter:blur(10px);
+border-radius:14px;
+padding:30px;
+margin-top:30px;
+
+border:1px solid rgba(255,80,80,.15);
+
+box-shadow:0 0 25px rgba(255,60,60,.08);
+
+transition:transform .4s;
+
+}
+
+.card:hover{
+
+transform:translateY(-6px);
+
+}
+
+
+/* ---------- SCROLL ANIMATION ---------- */
+
+.hidden{
+
+opacity:0;
+transform:translateY(60px);
+transition:all 1s ease;
+
+}
+
+.show{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+
+/* ---------- QUOTE ---------- */
+
+.quote{
+
+font-style:italic;
+opacity:.65;
+font-size:20px;
+
+}
+
+
+/* ---------- FOOTER ---------- */
+
+footer{
+
+text-align:center;
+padding:120px 0;
+opacity:.5;
+font-size:14px;
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- PARTICLES -->
+
+<div class="particles">
+
+<span style="left:10%; animation-delay:0s"></span>
+<span style="left:20%; animation-delay:2s"></span>
+<span style="left:35%; animation-delay:4s"></span>
+<span style="left:50%; animation-delay:6s"></span>
+<span style="left:65%; animation-delay:3s"></span>
+<span style="left:80%; animation-delay:5s"></span>
+<span style="left:90%; animation-delay:1s"></span>
+
+</div>
+
+
+<div class="container">
+
+
+<!-- HERO -->
+
+<section class="hero hidden">
+
+<h1>Crimson Hashira</h1>
+<p class="subtitle">Leader of GodSpell • Pika Network</p>
+
+</section>
+
+
+<!-- INTRO -->
+
+<section class="hidden">
+
+<h2>Introduction</h2>
+
+<p>
+Within the endless nights of the Pika Network,
+one presence continues to endure.
+Not defined by combat or loud victories,
+but by persistence.
+Grinding day after day,
+building strength quietly.
+
+That presence is known as
+<strong>Crimson Hashira</strong>.
+</p>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="hidden">
+
+<h2>About</h2>
+
+<div class="card">
+
+<p>
+A dedicated Minecraft player recognized for
+patience, consistency, and leadership.
+Instead of chasing short victories,
+he focuses on progression and stability.
+
+As the leader of <strong>GodSpell</strong>,
+his role is not simply to command —
+but to guide the faction forward.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- ROLE -->
+
+<section class="hidden">
+
+<h2>Role</h2>
+
+<div class="card">
+
+<p>
+
+Faction — GodSpell  
+<br>
+Position — Leader  
+<br>
+Server — Pika Network  
+<br>
+Focus — Grinding • Strategy • Leadership
+
+</p>
+
+</div>
+
+</section>
+
+
+<!-- PHILOSOPHY -->
+
+<section class="hidden">
+
+<h2>Philosophy</h2>
+
+<p class="quote">
+“Victory is rarely decided by strength alone.
+Often, it belongs to the one who refuses to stop.”
+</p>
+
+</section>
+
+
+<footer>
+
+Crimson Hashira of Pika  
+GodSpell Leader
+
+</footer>
+
+
+</div>
+
+
+<script>
+
+/* scroll animation */
+
+const observer = new IntersectionObserver(entries => {
+
+entries.forEach(entry => {
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("show");
+
+}
+
+});
+
+});
+
+document.querySelectorAll(".hidden").forEach(el => observer.observe(el));
+
+</script>
+
+
+</body>
+</html>
