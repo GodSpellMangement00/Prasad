@@ -1,197 +1,126 @@
-/* ================= INTRO SCREEN ================= */
+/* ================= SCROLL REVEAL ================= */
 
-window.addEventListener("load", () => {
+const hiddenElements = document.querySelectorAll(".hidden");
 
-const intro = document.getElementById("intro")
-
-if(intro){
-
-setTimeout(()=>{
-
-intro.style.opacity="0"
-
-setTimeout(()=>{
-intro.style.display="none"
-},1000)
-
-},2500)
-
-}
-
-})
-
-
-
-/* ================= SCROLL REVEAL (FIXED) ================= */
-
-const hiddenElements = document.querySelectorAll(".hidden")
-
-const revealObserver = new IntersectionObserver((entries)=>{
+const revealObserver = new IntersectionObserver((entries) => {
 
 entries.forEach(entry => {
 
 if(entry.isIntersecting){
 
-entry.target.classList.add("show")
+entry.target.classList.add("show");
 
 }
 
-})
+});
 
-},{ threshold:0.2 })
+}, { threshold:0.2 });
 
-hiddenElements.forEach(el => revealObserver.observe(el))
+hiddenElements.forEach(el => revealObserver.observe(el));
 
 
 
 /* ================= CUSTOM CURSOR ================= */
 
-const cursor = document.querySelector(".custom-cursor")
+const cursor = document.querySelector(".custom-cursor");
 
-document.addEventListener("mousemove",(e)=>{
+document.addEventListener("mousemove", (e) => {
 
 if(cursor){
 
-cursor.style.left=e.clientX+"px"
-cursor.style.top=e.clientY+"px"
+cursor.style.left = e.clientX + "px";
+cursor.style.top = e.clientY + "px";
 
 }
 
-})
+});
 
 
 
 /* ================= FLAME CURSOR TRAIL ================= */
 
-document.addEventListener("mousemove",(e)=>{
+document.addEventListener("mousemove", (e) => {
 
-const flame=document.createElement("div")
+const flame = document.createElement("div");
 
-flame.className="flame"
+flame.className = "flame";
 
-flame.style.left=e.pageX+"px"
-flame.style.top=e.pageY+"px"
+flame.style.left = e.pageX + "px";
+flame.style.top = e.pageY + "px";
 
-document.body.appendChild(flame)
+document.body.appendChild(flame);
 
-setTimeout(()=>{
+setTimeout(() => {
 
-flame.remove()
+flame.remove();
 
-},700)
+}, 800);
 
-})
+});
 
 
 
 /* ================= MUSIC TOGGLE ================= */
 
-const music=document.getElementById("bgMusic")
-const toggle=document.getElementById("musicToggle")
+const music = document.getElementById("bgMusic");
+const toggle = document.getElementById("musicToggle");
 
 if(toggle && music){
 
-toggle.addEventListener("click",()=>{
+toggle.addEventListener("click", () => {
 
 if(music.paused){
 
-music.play()
+music.play();
 
 }else{
 
-music.pause()
+music.pause();
 
 }
 
-})
+});
 
 }
 
 
 
-/* ================= PARALLAX BANNER ================= */
+/* ================= SCREEN SWORD SLASH ================= */
 
-const banner=document.querySelector(".banner-section")
+document.addEventListener("click", (e) => {
 
-window.addEventListener("scroll",()=>{
+const slash = document.createElement("div");
 
-if(banner){
+slash.className = "slash-effect";
 
-const scroll=window.scrollY
+slash.style.left = e.clientX + "px";
+slash.style.top = e.clientY + "px";
 
-banner.style.transform=`translateY(${scroll * -0.05}px)`
+document.body.appendChild(slash);
+
+setTimeout(() => {
+
+slash.remove();
+
+}, 600);
+
+});
+
+
+
+/* ================= CINEMATIC CAMERA MOVEMENT ================= */
+
+const video = document.getElementById("fightVideo");
+
+document.addEventListener("mousemove", (e) => {
+
+if(video){
+
+const x = (e.clientX / window.innerWidth - 0.5) * 20;
+const y = (e.clientY / window.innerHeight - 0.5) * 20;
+
+video.style.transform = `scale(1.1) translate(${x}px, ${y}px)`;
 
 }
 
-})
-
-
-
-/* ================= SWORD SLASH CLICK EFFECT ================= */
-
-document.addEventListener("click",(e)=>{
-
-const slash=document.createElement("div")
-
-slash.style.position="fixed"
-slash.style.left=e.clientX+"px"
-slash.style.top=e.clientY+"px"
-
-slash.style.width="120px"
-slash.style.height="4px"
-
-slash.style.background="linear-gradient(90deg, transparent, #ff4b4b, transparent)"
-
-slash.style.transform="rotate(45deg)"
-
-slash.style.boxShadow="0 0 15px #ff4b4b"
-
-slash.style.pointerEvents="none"
-
-slash.style.animation="slashAnim 0.6s ease forwards"
-
-document.body.appendChild(slash)
-
-setTimeout(()=>{
-
-slash.remove()
-
-},600)
-
-})
-
-
-
-/* ================= FLOATING EMBERS ================= */
-
-setInterval(()=>{
-
-const ember=document.createElement("div")
-
-ember.style.position="fixed"
-
-ember.style.left=Math.random()*100+"vw"
-ember.style.bottom="-10px"
-
-ember.style.width="3px"
-ember.style.height="3px"
-
-ember.style.background="#ff4b4b"
-
-ember.style.borderRadius="50%"
-
-ember.style.boxShadow="0 0 10px #ff4b4b"
-
-ember.style.pointerEvents="none"
-
-ember.style.animation="emberRise 6s linear"
-
-document.body.appendChild(ember)
-
-setTimeout(()=>{
-
-ember.remove()
-
-},6000)
-
-},500)
+});
