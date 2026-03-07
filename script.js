@@ -1,20 +1,24 @@
-/* ================= LOADER ================= */
+/* ================= INTRO SCREEN ================= */
 
 window.addEventListener("load", () => {
 
-const loader = document.getElementById("loader")
+const intro = document.getElementById("intro")
 
 setTimeout(() => {
 
-loader.classList.add("loader-hidden")
+if(intro){
 
-setTimeout(() => {
+intro.style.opacity = "0"
 
-loader.style.display = "none"
+setTimeout(()=>{
 
-}, 800)
+intro.style.display = "none"
 
-}, 3000)
+},1000)
+
+}
+
+},3000)
 
 })
 
@@ -40,11 +44,11 @@ document.querySelectorAll(".hidden").forEach(el => observer.observe(el))
 
 
 
-/* ================= FLAME CURSOR TRAIL ================= */
+/* ================= FLAME CURSOR PARTICLES ================= */
 
 document.addEventListener("mousemove", e => {
 
-let flame = document.createElement("div")
+const flame = document.createElement("div")
 
 flame.className = "flame"
 
@@ -57,7 +61,7 @@ setTimeout(() => {
 
 flame.remove()
 
-}, 600)
+}, 800)
 
 })
 
