@@ -7,598 +7,371 @@ box-sizing:border-box;
 }
 
 body{
-
 font-family:"Inter",sans-serif;
 color:#eee;
 overflow-x:hidden;
-
-/* animated crimson background */
-
-background:linear-gradient(-45deg,#0b0b0b,#1a0000,#320000,#0b0b0b);
-background-size:400% 400%;
-
-animation:bgmove 18s ease infinite;
-
-}
-
-@keyframes bgmove{
-
-0%{background-position:0% 50%}
-50%{background-position:100% 50%}
-100%{background-position:0% 50%}
-
+background:#0b0b0b;
 }
 
 
+/* ================= FIGHT BACKGROUND ================= */
 
-/* ================= INTRO SCREEN ================= */
-
-#intro{
-
+.fight-background{
 position:fixed;
 top:0;
 left:0;
-
 width:100%;
 height:100%;
-
-background:#0b0b0b;
-
-display:flex;
-align-items:center;
-justify-content:center;
-
-flex-direction:column;
-
-z-index:99999;
-
-transition:opacity 1s ease;
-
+z-index:-1;
+overflow:hidden;
 }
 
-.intro-title{
-
-font-family:"Cinzel",serif;
-
-font-size:50px;
-
-color:#ff4b4b;
-
-margin-bottom:20px;
-
-opacity:0;
-
-animation:titleFade 1.5s forwards;
-
+#fightVideo{
+width:100%;
+height:100%;
+object-fit:cover;
+filter:brightness(.35) contrast(1.2);
 }
 
-@keyframes titleFade{
-
-from{opacity:0; transform:translateY(20px)}
-to{opacity:1; transform:translateY(0)}
-
+.fight-background::after{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:radial-gradient(circle, rgba(255,60,60,.15), rgba(0,0,0,.85));
 }
-
-.intro-slash{
-
-width:0;
-height:3px;
-
-background:#ff4b4b;
-
-margin:20px auto;
-
-animation:slashIntro 1.5s forwards;
-
-}
-
-@keyframes slashIntro{
-
-from{width:0}
-to{width:200px}
-
-}
-
-.intro-sub{
-
-opacity:.7;
-margin-top:10px;
-
-}
-
 
 
 /* ================= HERO ================= */
 
 .hero{
-
 text-align:center;
 padding:140px 20px;
-
 border-bottom:1px solid rgba(255,80,80,.2);
-
 }
 
 h1{
-
 font-family:"Cinzel",serif;
 font-size:60px;
-
 color:#ff4b4b;
-
-margin-top:25px;
-
 }
 
 .subtitle{
-
 opacity:.7;
 margin-top:10px;
-
 }
 
+.hero-quote{
+margin-top:20px;
+opacity:.85;
+line-height:1.8;
+}
 
 
 /* ================= CONTAINER ================= */
 
 .container{
-
 max-width:900px;
 margin:auto;
-
 padding:120px 20px;
-
 text-align:center;
-
 }
 
 section{
-
 margin-bottom:120px;
-
 }
-
 
 
 /* ================= TEXT ================= */
 
 h2{
-
 font-family:"Cinzel",serif;
-
 font-size:34px;
-
 color:#ff6a6a;
-
 margin-bottom:25px;
-
 }
 
 p{
-
 font-size:18px;
 line-height:1.8;
+}
 
+.quote{
+font-style:italic;
+opacity:.9;
 }
 
 
-
-/* ================= CARD ================= */
+/* ================= GLASS CARD ================= */
 
 .card{
-
 background:rgba(20,20,20,.65);
-
 padding:40px;
-
 border-radius:16px;
-
 border:1px solid rgba(255,80,80,.2);
-
 backdrop-filter:blur(12px);
-
 transition:.4s;
-
 box-shadow:0 10px 40px rgba(0,0,0,.6);
-
 }
 
 .card:hover{
-
 transform:translateY(-6px) scale(1.02);
-
 box-shadow:0 0 30px rgba(255,60,60,.35);
-
 }
-
 
 
 /* ================= PROFILE ================= */
 
 .pfp-wrapper{
-
 position:relative;
-
 width:160px;
 height:160px;
-
 margin:auto;
-
 display:flex;
 align-items:center;
 justify-content:center;
-
 }
 
 .pfp{
-
 width:140px;
 height:140px;
-
 border-radius:50%;
-
 border:3px solid #ff4b4b;
-
 position:absolute;
-
 z-index:5;
-
 box-shadow:
 0 0 20px rgba(255,60,60,.6),
 0 0 50px rgba(255,60,60,.3);
-
 }
-
 
 
 /* ================= BREATHING RINGS ================= */
 
 .ring{
-
 position:absolute;
-
 border-radius:50%;
-
 border:2px solid rgba(255,80,80,.4);
-
 }
 
 .ring1{
-
 width:160px;
 height:160px;
-
 animation:spin 8s linear infinite;
-
 }
 
 .ring2{
-
 width:190px;
 height:190px;
-
 border-color:rgba(255,100,100,.3);
-
 animation:spinReverse 12s linear infinite;
-
 }
 
 .ring3{
-
 width:220px;
 height:220px;
-
 border-color:rgba(255,60,60,.15);
-
 animation:pulse 5s ease infinite;
-
 }
 
 @keyframes spin{
-
 from{transform:rotate(0)}
 to{transform:rotate(360deg)}
-
 }
 
 @keyframes spinReverse{
-
 from{transform:rotate(360deg)}
 to{transform:rotate(0)}
-
 }
 
 @keyframes pulse{
-
 0%{transform:scale(.95);opacity:.6}
 50%{transform:scale(1.05);opacity:1}
 100%{transform:scale(.95);opacity:.6}
-
 }
-
 
 
 /* ================= BANNER ================= */
 
 .banner-section{
-
 position:relative;
-
 max-width:1100px;
-
 margin:140px auto;
-
 border-radius:18px;
-
 overflow:hidden;
-
 box-shadow:0 20px 60px rgba(0,0,0,.6);
-
 }
 
 .banner{
-
 width:100%;
 display:block;
-
 filter:brightness(.7);
-
 }
 
 .banner-overlay{
-
 position:absolute;
-
 top:50%;
 left:50%;
-
 transform:translate(-50%,-50%);
-
 text-align:center;
-
 }
 
 .banner-overlay h2{
-
 font-size:38px;
-
 color:#ff4b4b;
-
 margin-bottom:10px;
-
 }
-
 
 
 /* ================= MIST ================= */
 
 .mist{
-
 position:absolute;
-
 top:0;
 left:0;
-
 width:100%;
 height:100%;
-
 background:radial-gradient(circle,transparent 40%,rgba(0,0,0,.7));
-
 animation:mistMove 12s infinite linear;
-
 }
 
 @keyframes mistMove{
-
 0%{opacity:.3}
 50%{opacity:.6}
 100%{opacity:.3}
-
 }
 
 
-
-/* ================= SWORD SLASH ================= */
+/* ================= BANNER SWORD SLASH ================= */
 
 .sword-slash{
-
 position:absolute;
-
 top:0;
 left:-100%;
-
 width:100%;
 height:3px;
-
 background:linear-gradient(90deg,transparent,#ff4b4b,transparent);
-
 animation:slash 6s infinite;
-
 }
 
 @keyframes slash{
-
 0%{left:-100%}
 50%{left:100%}
 100%{left:100%}
-
 }
 
 
-
-/* ================= SWORD DIVIDER ================= */
+/* ================= DIVIDER ================= */
 
 .sword-divider{
-
 font-size:28px;
-
 margin:100px auto;
-
 color:#ff4b4b;
-
 animation:swordGlow 3s infinite;
-
 }
 
 @keyframes swordGlow{
-
 0%{opacity:.4; transform:scale(.9)}
 50%{opacity:1; transform:scale(1.1)}
 100%{opacity:.4; transform:scale(.9)}
-
 }
-
 
 
 /* ================= SCROLL REVEAL ================= */
 
 .hidden{
-
 opacity:0;
-
 transform:translateY(40px);
-
 transition:all 1s ease;
-
 }
 
 .show{
-
 opacity:1;
-
 transform:translateY(0);
-
 }
-
 
 
 /* ================= MUSIC BUTTON ================= */
 
 #musicToggle{
-
 position:fixed;
-
 top:20px;
 right:20px;
-
 background:#111;
-
 color:#fff;
-
 border:none;
-
 font-size:18px;
-
 padding:10px 14px;
-
 border-radius:10px;
-
 cursor:pointer;
-
 box-shadow:0 0 15px rgba(255,60,60,.4);
-
 }
-
 
 
 /* ================= CUSTOM CURSOR ================= */
 
 .custom-cursor{
-
 position:fixed;
-
 width:10px;
 height:10px;
-
 background:#ff4b4b;
-
 border-radius:50%;
-
 pointer-events:none;
-
 z-index:9999;
-
 box-shadow:0 0 12px #ff4b4b;
-
 }
 
 
-
-/* ================= FLAME CURSOR PARTICLES ================= */
+/* ================= FLAME CURSOR ================= */
 
 .flame{
-
 position:absolute;
-
 width:8px;
 height:8px;
-
 background:#ff4b4b;
-
 border-radius:50%;
-
 pointer-events:none;
-
 box-shadow:0 0 12px #ff4b4b;
-
-animation:flameFade 0.8s ease-out forwards;
-
+animation:flameFade .8s ease-out forwards;
 }
 
 @keyframes flameFade{
+0%{opacity:1;transform:scale(1);}
+100%{opacity:0;transform:scale(2.5);}
+}
 
+
+/* ================= CLICK SWORD SLASH ================= */
+
+.slash-effect{
+position:fixed;
+width:120px;
+height:4px;
+background:linear-gradient(90deg, transparent, #ff4b4b, transparent);
+transform:rotate(45deg);
+box-shadow:0 0 20px #ff4b4b;
+pointer-events:none;
+animation:slashAnim .6s ease forwards;
+}
+
+@keyframes slashAnim{
 0%{
 opacity:1;
-transform:scale(1);
+transform:scale(1) rotate(45deg);
 }
-
 100%{
 opacity:0;
-transform:scale(2.5);
+transform:scale(2) rotate(45deg);
 }
-
 }
-
 
 
 /* ================= FOOTER ================= */
 
 footer{
-
 text-align:center;
-
 padding:120px 20px;
-
-opacity:.6;
-
+opacity:.7;
 font-size:14px;
-
   }
-
-@keyframes slashAnim{
-
-0%{
-opacity:1;
-transform:scale(1) rotate(45deg);
-}
-
-100%{
-opacity:0;
-transform:scale(2) rotate(45deg);
-}
-
-}
-
-@keyframes emberRise{
-
-0%{
-transform:translateY(0);
-opacity:1;
-}
-
-100%{
-transform:translateY(-120vh);
-opacity:0;
-}
-
-}
