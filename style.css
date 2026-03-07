@@ -1,4 +1,4 @@
-/* ===== GLOBAL RESET ===== */
+/* ================= GLOBAL ================= */
 
 *{
 margin:0;
@@ -9,10 +9,10 @@ box-sizing:border-box;
 body{
 
 font-family:"Inter",sans-serif;
-color:#eeeeee;
+color:#eee;
 overflow-x:hidden;
 
-/* animated demon gradient */
+/* animated crimson gradient */
 
 background:linear-gradient(-45deg,#0b0b0b,#1a0000,#320000,#0b0b0b);
 background-size:400% 400%;
@@ -21,8 +21,7 @@ animation:bgmove 18s ease infinite;
 
 }
 
-
-/* ===== GRADIENT ANIMATION ===== */
+/* gradient animation */
 
 @keyframes bgmove{
 
@@ -33,68 +32,68 @@ animation:bgmove 18s ease infinite;
 }
 
 
-/* ===== HERO SECTION ===== */
+
+/* ================= HERO ================= */
 
 .hero{
 
 text-align:center;
 padding:140px 20px;
 
-/* banner gif */
-
-background-image:
-linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.9)),
-url("banner.gif");
-
-background-size:cover;
-background-position:center;
-background-attachment:fixed;
-
 border-bottom:1px solid rgba(255,80,80,.2);
 
 }
 
+h1{
 
-/* ===== MAIN CONTAINER ===== */
+font-family:"Cinzel",serif;
+font-size:60px;
+
+color:#ff4b4b;
+
+margin-top:25px;
+
+}
+
+.subtitle{
+
+opacity:.7;
+margin-top:10px;
+
+}
+
+
+
+/* ================= CONTAINER ================= */
 
 .container{
 
 max-width:900px;
 margin:auto;
 padding:120px 20px;
+
 text-align:center;
 
 }
 
+section{
 
-/* ===== HEADINGS ===== */
-
-h1{
-
-font-family:"Cinzel",serif;
-font-size:60px;
-color:#ff4b4b;
-margin-top:25px;
-
-letter-spacing:2px;
+margin-bottom:120px;
 
 }
 
-.subtitle{
 
-margin-top:10px;
-opacity:.7;
-font-size:18px;
 
-}
+/* ================= HEADINGS ================= */
 
 h2{
 
 font-family:"Cinzel",serif;
 font-size:34px;
-margin-bottom:25px;
 
 color:#ff6a6a;
+
+margin-bottom:25px;
 
 }
 
@@ -106,13 +105,15 @@ line-height:1.8;
 }
 
 
-/* ===== GLASS CARD ===== */
+
+/* ================= GLASS CARD ================= */
 
 .card{
 
 background:rgba(20,20,20,.65);
 
 padding:40px;
+
 border-radius:16px;
 
 border:1px solid rgba(255,80,80,.2);
@@ -121,7 +122,7 @@ backdrop-filter:blur(12px);
 
 transition:.4s;
 
-box-shadow:0 10px 40px rgba(0,0,0,.5);
+box-shadow:0 10px 40px rgba(0,0,0,.6);
 
 }
 
@@ -134,11 +135,13 @@ box-shadow:0 0 30px rgba(255,60,60,.35);
 }
 
 
-/* ===== PROFILE PICTURE ===== */
+
+/* ================= PROFILE PICTURE ================= */
 
 .pfp-wrapper{
 
 position:relative;
+
 width:160px;
 height:160px;
 
@@ -159,8 +162,9 @@ border-radius:50%;
 
 border:3px solid #ff4b4b;
 
-position:absolute;
 z-index:5;
+
+position:absolute;
 
 box-shadow:
 0 0 20px rgba(255,60,60,.6),
@@ -169,7 +173,8 @@ box-shadow:
 }
 
 
-/* ===== BREATHING RINGS ===== */
+
+/* ================= BREATHING RINGS ================= */
 
 .ring{
 
@@ -193,7 +198,7 @@ animation:spin 8s linear infinite;
 width:190px;
 height:190px;
 
-border-color:rgba(255,100,100,.35);
+border-color:rgba(255,100,100,.3);
 
 animation:spinReverse 12s linear infinite;
 
@@ -229,20 +234,135 @@ to{transform:rotate(0deg)}
 
 @keyframes pulse{
 
-0%{transform:scale(.95);opacity:.7}
+0%{transform:scale(.95);opacity:.6}
 50%{transform:scale(1.05);opacity:1}
-100%{transform:scale(.95);opacity:.7}
+100%{transform:scale(.95);opacity:.6}
 
 }
 
 
-/* ===== SWORD DIVIDER ===== */
+
+/* ================= BANNER SECTION ================= */
+
+.banner-section{
+
+position:relative;
+
+max-width:1100px;
+
+margin:140px auto;
+
+border-radius:18px;
+
+overflow:hidden;
+
+box-shadow:0 20px 60px rgba(0,0,0,.6);
+
+}
+
+.banner{
+
+width:100%;
+display:block;
+
+filter:brightness(.7);
+
+}
+
+
+
+/* banner overlay */
+
+.banner-overlay{
+
+position:absolute;
+
+top:50%;
+left:50%;
+
+transform:translate(-50%,-50%);
+
+text-align:center;
+
+padding:20px;
+
+}
+
+.banner-overlay h2{
+
+font-size:38px;
+
+color:#ff4b4b;
+
+margin-bottom:10px;
+
+}
+
+
+
+/* ================= MIST EFFECT ================= */
+
+.mist{
+
+position:absolute;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:radial-gradient(circle,transparent 40%,rgba(0,0,0,.7));
+
+animation:mistMove 12s infinite linear;
+
+}
+
+@keyframes mistMove{
+
+0%{opacity:.3}
+50%{opacity:.6}
+100%{opacity:.3}
+
+}
+
+
+
+/* ================= SWORD SLASH ================= */
+
+.sword-slash{
+
+position:absolute;
+
+top:0;
+left:-100%;
+
+width:100%;
+height:3px;
+
+background:linear-gradient(90deg,transparent,#ff4b4b,transparent);
+
+animation:slash 6s infinite;
+
+}
+
+@keyframes slash{
+
+0%{left:-100%}
+50%{left:100%}
+100%{left:100%}
+
+}
+
+
+
+/* ================= SWORD DIVIDER ================= */
 
 .sword-divider{
 
-font-size:26px;
+font-size:28px;
 
-margin:90px auto;
+margin:100px auto;
 
 color:#ff4b4b;
 
@@ -252,14 +372,15 @@ animation:swordGlow 3s infinite;
 
 @keyframes swordGlow{
 
-0%{opacity:.4;transform:scale(.9)}
-50%{opacity:1;transform:scale(1.1)}
-100%{opacity:.4;transform:scale(.9)}
+0%{opacity:.4; transform:scale(.9)}
+50%{opacity:1; transform:scale(1.1)}
+100%{opacity:.4; transform:scale(.9)}
 
 }
 
 
-/* ===== SCROLL REVEAL ===== */
+
+/* ================= SCROLL ANIMATION ================= */
 
 .hidden{
 
@@ -278,62 +399,76 @@ transform:translateY(0);
 }
 
 
-/* ===== FOOTER ===== */
+
+/* ================= FOOTER ================= */
 
 footer{
 
 text-align:center;
+
 padding:120px 20px;
 
-opacity:.5;
+opacity:.6;
+
 font-size:14px;
 
 }
 
 
-/* ===== FLOATING EMBERS ===== */
 
-.particles span{
+/* ================= MUSIC BUTTON ================= */
 
-position:absolute;
+#musicToggle{
 
-width:3px;
-height:3px;
+position:fixed;
+
+top:20px;
+right:20px;
+
+background:#111;
+
+color:#fff;
+
+border:none;
+
+font-size:18px;
+
+padding:10px 14px;
+
+border-radius:10px;
+
+cursor:pointer;
+
+box-shadow:0 0 15px rgba(255,60,60,.4);
+
+}
+
+
+
+/* ================= CUSTOM CURSOR ================= */
+
+.custom-cursor{
+
+position:fixed;
+
+width:10px;
+height:10px;
 
 background:#ff4b4b;
 
 border-radius:50%;
 
-animation:rise 12s linear infinite;
+pointer-events:none;
 
-}
+z-index:9999;
 
-@keyframes rise{
-
-0%{
-
-transform:translateY(100vh) scale(0);
-opacity:0;
-
-}
-
-50%{
-
-opacity:1;
-
-}
-
-100%{
-
-transform:translateY(-10vh) scale(1);
-opacity:0;
-
-}
+box-shadow:0 0 12px #ff4b4b;
 
 }
 
 
-/* ===== FLAME CURSOR PARTICLES ===== */
+
+/* ================= FLAME PARTICLES ================= */
 
 .flame{
 
@@ -348,7 +483,7 @@ border-radius:50%;
 
 pointer-events:none;
 
-box-shadow:0 0 12px #ff4b4b;
+box-shadow:0 0 10px #ff4b4b;
 
 animation:flameFade .6s linear;
 
@@ -357,17 +492,13 @@ animation:flameFade .6s linear;
 @keyframes flameFade{
 
 0%{
-
 opacity:1;
 transform:scale(1);
-
 }
 
 100%{
-
 opacity:0;
 transform:scale(2);
-
 }
 
 }
