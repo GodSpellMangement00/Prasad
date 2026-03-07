@@ -1,4 +1,4 @@
-/* ================= GLOBAL ================= */
+/* ================= RESET ================= */
 
 *{
 margin:0;
@@ -12,7 +12,7 @@ font-family:"Inter",sans-serif;
 color:#eee;
 overflow-x:hidden;
 
-/* animated crimson gradient */
+/* animated crimson background */
 
 background:linear-gradient(-45deg,#0b0b0b,#1a0000,#320000,#0b0b0b);
 background-size:400% 400%;
@@ -21,13 +21,88 @@ animation:bgmove 18s ease infinite;
 
 }
 
-/* gradient animation */
-
 @keyframes bgmove{
 
 0%{background-position:0% 50%}
 50%{background-position:100% 50%}
 100%{background-position:0% 50%}
+
+}
+
+
+
+/* ================= INTRO SCREEN ================= */
+
+#intro{
+
+position:fixed;
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:#0b0b0b;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+flex-direction:column;
+
+z-index:99999;
+
+transition:opacity 1s ease;
+
+}
+
+.intro-title{
+
+font-family:"Cinzel",serif;
+
+font-size:50px;
+
+color:#ff4b4b;
+
+margin-bottom:20px;
+
+opacity:0;
+
+animation:titleFade 1.5s forwards;
+
+}
+
+@keyframes titleFade{
+
+from{opacity:0; transform:translateY(20px)}
+to{opacity:1; transform:translateY(0)}
+
+}
+
+.intro-slash{
+
+width:0;
+height:3px;
+
+background:#ff4b4b;
+
+margin:20px auto;
+
+animation:slashIntro 1.5s forwards;
+
+}
+
+@keyframes slashIntro{
+
+from{width:0}
+to{width:200px}
+
+}
+
+.intro-sub{
+
+opacity:.7;
+margin-top:10px;
 
 }
 
@@ -70,6 +145,7 @@ margin-top:10px;
 
 max-width:900px;
 margin:auto;
+
 padding:120px 20px;
 
 text-align:center;
@@ -84,11 +160,12 @@ margin-bottom:120px;
 
 
 
-/* ================= HEADINGS ================= */
+/* ================= TEXT ================= */
 
 h2{
 
 font-family:"Cinzel",serif;
+
 font-size:34px;
 
 color:#ff6a6a;
@@ -106,7 +183,7 @@ line-height:1.8;
 
 
 
-/* ================= GLASS CARD ================= */
+/* ================= CARD ================= */
 
 .card{
 
@@ -136,7 +213,7 @@ box-shadow:0 0 30px rgba(255,60,60,.35);
 
 
 
-/* ================= PROFILE PICTURE ================= */
+/* ================= PROFILE ================= */
 
 .pfp-wrapper{
 
@@ -162,9 +239,9 @@ border-radius:50%;
 
 border:3px solid #ff4b4b;
 
-z-index:5;
-
 position:absolute;
+
+z-index:5;
 
 box-shadow:
 0 0 20px rgba(255,60,60,.6),
@@ -179,7 +256,9 @@ box-shadow:
 .ring{
 
 position:absolute;
+
 border-radius:50%;
+
 border:2px solid rgba(255,80,80,.4);
 
 }
@@ -215,12 +294,9 @@ animation:pulse 5s ease infinite;
 
 }
 
-
-/* ring animations */
-
 @keyframes spin{
 
-from{transform:rotate(0deg)}
+from{transform:rotate(0)}
 to{transform:rotate(360deg)}
 
 }
@@ -228,7 +304,7 @@ to{transform:rotate(360deg)}
 @keyframes spinReverse{
 
 from{transform:rotate(360deg)}
-to{transform:rotate(0deg)}
+to{transform:rotate(0)}
 
 }
 
@@ -242,7 +318,7 @@ to{transform:rotate(0deg)}
 
 
 
-/* ================= BANNER SECTION ================= */
+/* ================= BANNER ================= */
 
 .banner-section{
 
@@ -269,10 +345,6 @@ filter:brightness(.7);
 
 }
 
-
-
-/* banner overlay */
-
 .banner-overlay{
 
 position:absolute;
@@ -283,8 +355,6 @@ left:50%;
 transform:translate(-50%,-50%);
 
 text-align:center;
-
-padding:20px;
 
 }
 
@@ -300,7 +370,7 @@ margin-bottom:10px;
 
 
 
-/* ================= MIST EFFECT ================= */
+/* ================= MIST ================= */
 
 .mist{
 
@@ -380,11 +450,12 @@ animation:swordGlow 3s infinite;
 
 
 
-/* ================= SCROLL ANIMATION ================= */
+/* ================= SCROLL REVEAL ================= */
 
 .hidden{
 
 opacity:0;
+
 transform:translateY(40px);
 
 transition:all 1s ease;
@@ -394,23 +465,8 @@ transition:all 1s ease;
 .show{
 
 opacity:1;
+
 transform:translateY(0);
-
-}
-
-
-
-/* ================= FOOTER ================= */
-
-footer{
-
-text-align:center;
-
-padding:120px 20px;
-
-opacity:.6;
-
-font-size:14px;
 
 }
 
@@ -468,7 +524,7 @@ box-shadow:0 0 12px #ff4b4b;
 
 
 
-/* ================= FLAME PARTICLES ================= */
+/* ================= FLAME CURSOR PARTICLES ================= */
 
 .flame{
 
@@ -483,9 +539,9 @@ border-radius:50%;
 
 pointer-events:none;
 
-box-shadow:0 0 10px #ff4b4b;
+box-shadow:0 0 12px #ff4b4b;
 
-animation:flameFade .6s linear;
+animation:flameFade 0.8s ease-out forwards;
 
 }
 
@@ -498,111 +554,23 @@ transform:scale(1);
 
 100%{
 opacity:0;
-transform:scale(2);
+transform:scale(2.5);
 }
 
 }
 
-/* ================= LOADING SCREEN ================= */
-
-#loader{
-
-position:fixed;
-top:0;
-left:0;
-
-width:100%;
-height:100%;
-
-background:#0b0b0b;
-
-display:flex;
-align-items:center;
-justify-content:center;
-
-z-index:99999;
-
-flex-direction:column;
-
-transition:opacity .8s ease;
-
-}
 
 
-/* sword icon */
+/* ================= FOOTER ================= */
 
-.sword{
+footer{
 
-font-size:48px;
+text-align:center;
 
-color:#ff4b4b;
+padding:120px 20px;
 
-margin-bottom:30px;
+opacity:.6;
 
-animation:swordSpin 2s infinite linear;
+font-size:14px;
 
-}
-
-@keyframes swordSpin{
-
-from{transform:rotate(0deg)}
-to{transform:rotate(360deg)}
-
-}
-
-
-/* loading bar */
-
-.loading-bar{
-
-width:220px;
-height:6px;
-
-background:#222;
-
-border-radius:10px;
-
-overflow:hidden;
-
-}
-
-.loading-progress{
-
-height:100%;
-width:0%;
-
-background:#ff4b4b;
-
-animation:loading 3s forwards;
-
-}
-
-@keyframes loading{
-
-0%{width:0}
-100%{width:100%}
-
-}
-
-
-/* loading text */
-
-.loading-text{
-
-margin-top:20px;
-
-font-size:16px;
-
-opacity:.7;
-
-}
-
-
-/* hide loader */
-
-.loader-hidden{
-
-opacity:0;
-pointer-events:none;
-
-}
+  }
