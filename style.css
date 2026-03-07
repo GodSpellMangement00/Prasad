@@ -574,3 +574,31 @@ opacity:.6;
 font-size:14px;
 
   }
+
+@keyframes slashAnim{
+
+0%{
+opacity:1;
+transform:scale(1) rotate(45deg);
+}
+
+100%{
+opacity:0;
+transform:scale(2) rotate(45deg);
+}
+
+}
+
+@keyframes emberRise{
+
+0%{
+transform:translateY(0);
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+
+}
